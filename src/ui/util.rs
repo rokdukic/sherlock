@@ -56,6 +56,8 @@ pub struct ConfKeys {
     // Shortcuts
     pub shortcut_modifier: Option<ModifierType>,
     pub shortcut_modifier_str: String,
+    // Behavior
+    pub lr_arrow_nav : bool
 }
 impl ConfKeys {
     pub fn new() -> Self {
@@ -90,6 +92,7 @@ impl ConfKeys {
             };
             let shortcut_modifier_str = ConfKeys::get_mod_str(&shortcut_modifier);
             let context_mod_str = ConfKeys::get_mod_str(&context_mod);
+            let lr_arrow_nav = c.behavior.lr_arrow_nav;
             return ConfKeys {
                 up: up.0,
                 up_mod,
@@ -107,6 +110,7 @@ impl ConfKeys {
                 context_mod_str,
                 shortcut_modifier,
                 shortcut_modifier_str,
+                lr_arrow_nav,
             };
         }
         ConfKeys::empty()
@@ -129,6 +133,7 @@ impl ConfKeys {
             context_str: None,
             shortcut_modifier: None,
             shortcut_modifier_str: String::new(),
+            lr_arrow_nav: true,
         }
     }
     fn eval_bind_combination(key: &str) -> (Option<ModifierType>, (Option<Key>, Option<String>)) {
